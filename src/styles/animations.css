@@ -1,0 +1,20 @@
+/* Animation styles */
+.fade-in {
+  @apply transition-opacity duration-500;
+  opacity: 0;
+  &.active {
+    opacity: 1;
+  }
+}
+
+.bounce {
+  @apply animate-bounce;
+}
+
+.slide-in {
+  transition: transform 0.3s ease-in-out;
+  transform: translateX(-100%);
+  &.active {
+    transform: translateX(0);
+  }
+}

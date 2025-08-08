@@ -1,0 +1,1 @@
+/* Product model not required as per the specification */

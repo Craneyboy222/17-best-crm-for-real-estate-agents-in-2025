@@ -1,0 +1,32 @@
+/* Global styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  @apply bg-gray-100 text-gray-900 antialiased;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+a {
+  @apply text-blue-600 hover:text-blue-800;
+}
+
+button {
+  @apply bg-blue-600 text-white rounded-md px-4 py-2 hover:bg-blue-700;
+}
+
+input, select, textarea {
+  @apply border border-gray-300 rounded-md px-3 py-2 mb-3;
+  width: 100%;
+}
+
+.error {
+  @apply text-red-600;
+}
+
+.loading {
+  @apply animate-spin;
+}

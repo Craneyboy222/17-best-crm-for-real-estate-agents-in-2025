@@ -1,0 +1,28 @@
+/* Utility styles */
+.hidden {
+  @apply hidden;
+}
+
+.visible {
+  @apply visible;
+}
+
+.flex-center {
+  @apply flex justify-center items-center;
+}
+
+.grid-cols-2 {
+  @apply grid grid-cols-2 gap-4;
+}
+
+.text-center {
+  @apply text-center;
+}
+
+.text-left {
+  @apply text-left;
+}
+
+.text-right {
+  @apply text-right;
+}

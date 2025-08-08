@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crm-app-blue
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: crm-app-blue
+  template:
+    metadata:
+      labels:
+        app: crm-app-blue
+    spec:
+      containers:
+      - name: crm-app
+        image: crm-app:blue
+        ports:
+        - containerPort: 3000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crm-app-green
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: crm-app-green
+  template:
+    metadata:
+      labels:
+        app: crm-app-green
+    spec:
+      containers:
+      - name: crm-app
+        image: crm-app:green
+        ports:
+        - containerPort: 3000

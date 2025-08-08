@@ -1,0 +1,27 @@
+apiVersion: monitoring.coreos.com/v1
+kind: Prometheus
+metadata:
+  name: real-estate-crm-prometheus
+spec:
+  replicas: 1
+  serviceAccountName: prometheus
+  serviceMonitorSelector:
+    matchLabels:
+      team: frontend
+  resources:
+    requests:
+      memory: 400Mi
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: real-estate-crm
+  labels:
+    team: frontend
+spec:
+  selector:
+    matchLabels:
+      app: real-estate-crm
+  endpoints:
+  - port: http
+    interval: 30s

@@ -1,0 +1,48 @@
+version: '3'
+
+services:
+  app:
+    image: myapp
+    deploy:
+      replicas: 3
+      update_config:
+        parallelism: 2
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+    networks:
+      - webnet
+    ports:
+      - '80:80'
+    environment:
+      - NODE_ENV=production
+
+  redis:
+    image: redis:alpine
+    networks:
+      - webnet
+
+  postgres:
+    image: postgres:alpine
+    networks:
+      - webnet
+    environment:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+
+networks:
+  webnet:
+
+# CDN configuration
+cdn:
+  provider: cloudfront
+  distribution_id: YOUR_DISTRIBUTION_ID
+
+# Monitoring configuration
+monitoring:
+  tool: prometheus
+  scrape_configs:
+    - job_name: 'node'
+      static_configs:
+        - targets: ['localhost:9090']
